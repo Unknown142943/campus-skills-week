@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Skills Week</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-4">
+
+<h1>Campus Skills Week</h1>
+<p>Six workshops for students.</p>
+
+<input id="search" placeholder="Search CSS" onkeyup="show()">
+<div id="list"></div>
+
+<h2>Booking</h2>
+<select id="sel"></select>
+<input id="qty" type="number" value="1">
+<button onclick="book()">Book</button>
+<p id="result"></p>
+
+<script>
+let workshops = [
+{id:"W1", title:"HTML Basics", fee:500, capacity:10, booked:6},
+{id:"W2", title:"CSS Layout", fee:700, capacity:12, booked:12},
+{id:"W3", title:"Bootstrap Start", fee:800, capacity:10, booked:4},
+{id:"W4", title:"Excel Skills", fee:600, capacity:15, booked:5},
+{id:"W5", title:"Access Basics", fee:650, capacity:12, booked:9},
+{id:"W6", title:"AI Literacy", fee:400, capacity:20, booked:10}
+];
+
+function show(){
+  let s = document.getElementById("search").value.toLowerCase();
+  let html = "";
+  for(let w of workshops){
+    if(w.title.toLowerCase().includes(s)){
+      html += "<p>" + w.id + " - " + w.title + " - Fee " + w.fee + " - Available " + (w.capacity-w.booked) + "</p>";
+    }
+  }
+  document.getElementById("list").innerHTML = html;
+}
+
+for(let w of workshops){
+  document.getElementById("sel").innerHTML += "<option value='"+w.id+"'>"+w.title+"</option>";
+}
+
+function book(){
+  let id = document.getElementById("sel").value;
+  let qty = document.getElementById("qty").value;
+  for(let w of workshops){
+    if(w.id == id){
+      let available = w.capacity - w.booked;
+      if(available == 0){
+        document.getElementById("result").innerText = "Workshop Full";
+      } else if(qty > available){
+        document.getElementById("result").innerText = "Not enough seats";
+      } else {
+        document.getElementById("result").innerText = "Total Fee: " + (w.fee * qty) + " PKR";
+      }
+    }
+  }
+}
+show();
+</script>
+</body>
+</html>
